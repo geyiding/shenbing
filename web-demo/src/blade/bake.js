@@ -210,6 +210,12 @@ export function composite(L, st, albedo, orm, r0 = 0, r1 = TH) {
       rough = lerp(rough, 0.04, edge);
       r = tint[0] * bright; g = tint[1] * bright; b = tint[2] * bright;
       metal = 1;
+      // 回火色：氧化膜只在擦亮过的面上显色（研磨时就磨掉了）
+      if (tc && st.temperFilm) {
+        const k = st.temperFilm * 0.8;
+        const lum = (r + g + b) / 3 + 0.05;
+        r = lerp(r, tc[0] * lum * 1.6, k); g = lerp(g, tc[1] * lum * 1.6, k); b = lerp(b, tc[2] * lum * 1.6, k);
+      }
       // 缺陷
       const d = L.D[i];
       if (d > 0) { const k = 1 - 0.8 * d; r *= k; g *= k; b *= k; rough = lerp(rough, 0.9, d); }
@@ -225,11 +231,12 @@ export function composite(L, st, albedo, orm, r0 = 0, r1 = TH) {
         metal = lerp(0.45, 1, ground);
       }
       // 覆土
-      if (st.clay && L.H[i] < 0.5) {
-        const c = 0.3 + 0.15 * L.S[i];
-        const k = smoothstep(0.5, 0.35, L.H[i]);
-        r = lerp(r, 0.20 * c * 1.6, k); g = lerp(g, 0.16 * c * 1.6, k); b = lerp(b, 0.12 * c * 1.6, k);
-        rough = lerp(rough, 0.95, k); metal = lerp(metal, 0, k);
+      // 覆土：灰褐色泥浆，抹得有厚有薄（结块的噪声），边缘一道薄浆
+      if (st.clay && L.H[i] < 0.62) {
+        const lump = 0.75 + 0.5 * L.S[i] + 0.25 * (L.G[i] - 0.5);
+        const k = smoothstep(0.62, 0.38, L.H[i]);
+        r = lerp(r, 0.26 * lump, k); g = lerp(g, 0.22 * lump, k); b = lerp(b, 0.17 * lump, k);
+        rough = lerp(rough, 0.97, k); metal = lerp(metal, 0, k);
       }
       // 错金铭文
       if (ins && ins[i]) {

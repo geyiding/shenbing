@@ -35,7 +35,7 @@ function clear() {
 
 function add(b, fit, grade, label, low) {
   const w = new Weapon(b);
-  finalizeWeapon(w, fit);
+  finalizeWeapon(w, fit, grade);
   const i = S.items.length;
   w.group.position.set(0, 36, 0);
   S.scene.add(w.group);

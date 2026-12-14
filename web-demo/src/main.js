@@ -133,6 +133,7 @@ document.addEventListener('visibilitychange', () => { if (document.hidden) audio
 // ---------------- 主循环 ----------------
 let last = performance.now();
 let simSpeed = Number(ctx.q.get('speed') || 1);
+const manual = ctx.q.get('manual') === '1';   // 截图脚本：只靠 __step 推进，主循环只跑一帧
 function frame(now) {
   const dt = Math.min(0.05, (now - last) / 1000) * simSpeed;
   last = now;
@@ -143,7 +144,7 @@ function frame(now) {
     if (st.scene && st.camera) ctx.render(st.scene, st.camera);
     else renderer.clear();
   }
-  requestAnimationFrame(frame);
+  if (!manual) requestAnimationFrame(frame);
 }
 // 调试：手动推进（无头截图时 rAF 不可靠）
 window.__step = (sec = 0.1, n = 1) => {

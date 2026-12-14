@@ -128,7 +128,7 @@ export function furnace() {
   }
   g.add(coals);
   const light = new THREE.PointLight(0xff7a30, 0, 160, 1.6);
-  light.position.set(0, 14, 0);
+  light.position.set(0, 30, 6);
   g.add(light);
   const glow = glowSprite(0xff6a20, 70);
   glow.position.set(0, 6, 0);
@@ -165,7 +165,7 @@ export function vat(kind = 'water') {
   rim.rotation.x = Math.PI / 2;
   g.add(rim);
   const water = new THREE.Mesh(new THREE.CircleGeometry(25.5, 48), new THREE.MeshStandardMaterial({
-    color: kind === 'oil' ? 0x2a1a06 : kind === 'spring' ? 0x0a1a24 : 0x0a1012, roughness: 0.06, metalness: 0.1, transparent: true, opacity: 0.94,
+    color: kind === 'oil' ? 0x2a1a06 : kind === 'spring' ? 0x0a1a24 : 0x0a1012, roughness: 0.06, metalness: 0.1, transparent: true, opacity: 0.72, depthWrite: false,
   }));
   water.rotation.x = -Math.PI / 2; water.position.y = -3;
   g.add(water);

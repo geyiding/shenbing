@@ -20,7 +20,7 @@ export function weaponFor(rec) {
   let w = cache.get(rec.id);
   if (!w) {
     w = new Weapon(fromJSON(rec.billet));
-    finalizeWeapon(w, rec.fit);
+    finalizeWeapon(w, rec.fit, rec.res ? rec.res.grade : 0);
     cache.set(rec.id, w);
   }
   return w;

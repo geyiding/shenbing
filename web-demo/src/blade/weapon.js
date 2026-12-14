@@ -167,9 +167,10 @@ export class Weapon {
     return max;
   }
 
-  /** 灵纹发光（成品）：把发光贴图换成灵纹遮罩 */
+  /** 灵纹：刻线（错银）。intensity > 0 才发光 —— 只有神兵的灵纹会亮（器灵醒了），其余只是刻在钢上的纹 */
   setRune(runeId, progress = 1, intensity = 2.2) {
     const rn = runeById(runeId);
+    this.runeLit = !!rn.col && intensity > 0;
     if (!rn.col) { this.mat.emissiveMap = null; this.mat.emissive.setRGB(0, 0, 0); this.mat.needsUpdate = true; this.surface.rune = null; this.refreshSurface(); return; }
     const mask = runeMask(rn.path, progress);
     const data = new Uint8Array(TW * TH * 4);
@@ -183,7 +184,7 @@ export class Weapon {
   }
   runeGlow(k) {
     const rn = runeById(this.fit && this.fit.rune);
-    if (!rn.col || this.mat.emissiveMap !== this.runeTex) return;
+    if (!rn.col || !this.runeLit || this.mat.emissiveMap !== this.runeTex) return;
     this.mat.emissive.setRGB(rn.col[0] * k, rn.col[1] * k, rn.col[2] * k);
   }
 
@@ -368,7 +369,7 @@ export class Weapon {
 }
 
 /** 成品状态：按坯料里记录的淬火 / 研磨结果和装具，一次性摆成最终样子（兵器架、赏兵、对照用） */
-export function finalizeWeapon(w, fit) {
+export function finalizeWeapon(w, fit, grade = 0) {
   const b = w.b;
   const po = b.polish || { finish: 2, uniform: 0.7, etched: false, sharpen: 0 };
   const hard = b.quench ? Math.max(0, Math.min(1, (b.quench.hard - 0.45) * 2)) : 0;
@@ -381,7 +382,7 @@ export function finalizeWeapon(w, fit) {
   if (fit) {
     w.setFittings(fit);
     if (fit.inscription) w.setInscription(fit.inscription);
-    w.setRune(fit.rune || 'none');
+    w.setRune(fit.rune || 'none', 1, grade >= 4 ? 2.2 : 0);
   }
   return w;
 }

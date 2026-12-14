@@ -135,7 +135,7 @@ export function weldHit(b, S = 1) {
   else { q = 'bad'; b.weldFlaw += 0.22; }
   if (T > BURN_T) b.burn += 0.03;
   if (b.weldNeed === 0) {
-    if (!b.coreIn) { b.coreIn = true; } else {
+    if (b.coreWeld) { b.coreIn = true; b.coreWeld = false; } else {
       b.folds++;
       b.layers *= 2;
       b.impurity *= 0.64;
@@ -146,10 +146,11 @@ export function weldHit(b, S = 1) {
   return q;
 }
 
-/** 夹钢：把刃钢夹进对折的熟铁里（之后同样要锻接三锤） */
+/** 夹钢：把刃钢夹进折好的熟铁里（之后同样要锻接三锤）。先折身、后夹钢；夹进去之后不再折 */
 export function insertCore(b) {
   for (let i = 0; i < b.N; i++) { b.t[i] *= 1.25; b.T[i] -= 40; }
   b.weldNeed = 3;
+  b.coreWeld = true;
 }
 
 /** 由"炼"转入"成型" */

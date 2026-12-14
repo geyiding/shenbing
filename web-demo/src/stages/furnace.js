@@ -13,7 +13,7 @@ export class FurnaceRig {
     scene.add(f.group);
     this.f = f;
     const bel = bellowsProp();
-    bel.position.set(pos.x - 58, pos.y - 34, pos.z + 6);
+    bel.position.set(pos.x - 58, pos.y - 22, pos.z + 6);
     bel.rotation.y = 0.5;
     scene.add(bel);
     this.bel = bel;
@@ -33,13 +33,13 @@ export class FurnaceRig {
     const k = Math.max(0, Math.min(1, (this.T - 900) / 520));
     const f = this.f;
     const flick = 0.85 + 0.15 * Math.sin(performance.now() / 70) * Math.sin(performance.now() / 113);
-    f.light.intensity = (2500 + 9000 * k) * flick;
+    f.light.intensity = (420 + 1500 * k) * flick;
     heatColor(this.T - 80, this.c);
     const m = Math.max(this.c[0], 0.001);
     f.light.color.setRGB(1, Math.min(1, this.c[1] / m + 0.15), Math.min(1, this.c[2] / m + 0.05));
-    f.coalMats.forEach((cm, i) => { cm.emissiveIntensity = (0.4 + i * 0.35) * (0.5 + 1.4 * k) * flick; cm.emissive.setRGB(1, 0.25 + 0.45 * k, 0.04 + 0.2 * k * k); });
-    f.glow.material.opacity = 0.25 + 0.5 * k;
-    f.glow.material.color.setRGB(1, 0.35 + 0.4 * k, 0.1 + 0.25 * k * k);
+    f.coalMats.forEach((cm, i) => { cm.emissiveIntensity = (0.1 + i * 0.3) * (0.45 + 1.15 * k) * flick; cm.emissive.setRGB(1, 0.12 + 0.3 * k, 0.02 + 0.1 * k * k); });
+    f.glow.material.opacity = 0.1 + 0.22 * k;
+    f.glow.material.color.setRGB(1, 0.28 + 0.3 * k, 0.06 + 0.16 * k * k);
     // 风箱拉杆
     if (bellowsOn) this.pump += dt * 7;
     const rod = this.bel.userData.rod;
