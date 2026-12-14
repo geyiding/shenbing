@@ -1,0 +1,26 @@
+{
+  "$schema": "../schemas/project.schema.json",
+  "project_id": "m_9hvh",
+  "author": {
+    "id": "675344608"
+  },
+  "entry": "main.lua",
+  "version": "1.0.0",
+  "taptap_publish": {
+    "title": "我在武侠世界卖兵器",
+    "description": "武侠题材游戏,手机竖屏",
+    "category": "casual",
+    "screen_orientation": "portrait",
+    "collection_type": "casual",
+    "trial_note": "",
+    "app_platforms": "1,2",
+    "app_id": 1162069,
+    "developer_id": 381865,
+    "miniapp_id": "tapmcntirrdaurycrr"
+  },
+  "assets": {
+    "icon": "",
+    "screenshots": [],
+    "promotional_image": ""
+  }
+}

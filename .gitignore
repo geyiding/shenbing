@@ -59,7 +59,6 @@ CLAUDE.md
 /.godot
 /game_material
 /.tmp
-/.cache
 /.cli
 /logs
 /.agent
@@ -68,3 +67,6 @@ CLAUDE.md
 /.codex
 /.opencode
 **/.pack-write-*
+
+# Maker 默认忽略规则（自动补充；平台内容不应提交）
+/.cache/
