@@ -1,0 +1,16 @@
+{
+  "name": "shenbing-forge-demo",
+  "private": true,
+  "description": "我在武侠世界卖兵器 · 兵器锻造 3D Demo（网页版美术与手感基准，之后移植 UrhoX）",
+  "scripts": {
+    "build": "esbuild src/main.js --bundle --minify --format=iife --outfile=build/game.js --loader:.css=css",
+    "dev": "esbuild src/main.js --bundle --format=iife --outfile=build/game.js --loader:.css=css --watch",
+    "lab": "esbuild src/dev/lab.js --bundle --format=iife --outfile=build/lab.js --loader:.css=css",
+    "sim": "node src/dev/sim.js"
+  },
+  "devDependencies": {
+    "esbuild": "0.28.2",
+    "three": "0.187.0"
+  },
+  "type": "module"
+}
