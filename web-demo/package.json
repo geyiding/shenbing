@@ -5,7 +5,6 @@
   "scripts": {
     "build": "esbuild src/main.js --bundle --minify --format=iife --outfile=build/game.js --loader:.css=css",
     "dev": "esbuild src/main.js --bundle --format=iife --outfile=build/game.js --loader:.css=css --watch",
-    "lab": "esbuild src/dev/lab.js --bundle --format=iife --outfile=build/lab.js --loader:.css=css",
     "sim": "node src/dev/sim.js"
   },
   "devDependencies": {
